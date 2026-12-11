@@ -1,0 +1,40 @@
+name: Resolve missing frontend dependency
+"on":
+  push:
+    branches: ["security/ftps-certificate-validation"]
+    paths: [".github/workflows/security-dependency-repair.yml"]
+permissions:
+  contents: read
+jobs:
+  repair:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Resolve existing icon imports
+        working-directory: frontend/mi-app
+        run: npm install react-icons --save-exact --package-lock-only --ignore-scripts --no-fund
+      - name: Emit manifest and lockfile
+        working-directory: frontend/mi-app
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          for filename in ("package.json", "package-lock.json"):
+              contents = Path(filename).read_text()
+              for index, offset in enumerate(range(0, len(contents), 3000)):
+                  print("REPAIR_CHUNK " + json.dumps({"path": "frontend/mi-app/"+filename, "index": index, "text": contents[offset:offset+3000]}, ensure_ascii=True))
+          PY
+      - name: Install and build
+        working-directory: frontend/mi-app
+        run: |
+          npm ci --ignore-scripts --no-fund
+          npm run build
+      - name: Audit dependencies
+        working-directory: frontend/mi-app
+        run: npm audit --audit-level=low --ignore-scripts
