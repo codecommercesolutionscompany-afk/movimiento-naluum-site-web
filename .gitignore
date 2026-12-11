@@ -30,3 +30,11 @@ backend/google_sheets_key.json
 *.njsproj
 *.sln
 *.sw?
+
+# Local Python artifacts and crash dumps
+__pycache__/
+*.py[cod]
+*.stackdump
+.env
+.env.*
+!.env.example
