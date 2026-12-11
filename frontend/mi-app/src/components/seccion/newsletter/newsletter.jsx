@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import './Newsletter.scss';
+import './newsletter.scss';
 
 const Newsletter = () => {
   const [email, setEmail] = useState('');

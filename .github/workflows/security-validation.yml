@@ -37,10 +37,30 @@ jobs:
           status=0
           while IFS= read -r -d '' lock; do
             echo "::group::$lock"
-            (cd "$(dirname "$lock")" && npm audit --audit-level=high --ignore-scripts) || status=1
+            (cd "$(dirname "$lock")" && npm audit --audit-level=low --ignore-scripts) || status=1
             echo "::endgroup::"
           done < <(find frontend landings -name package-lock.json -print0)
           exit "$status"
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        project: ["frontend/mi-app", "landings/eventos", "landings/festival", "landings/link-in-bio", "landings/pdc", "landings/programa-intercambio-formativo", "landings/selva-adentro", "landings/voluntariado-otono-invierno", "landings/yerba"]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install exact dependencies without lifecycle scripts
+        working-directory: ${{ matrix.project }}
+        run: npm ci --ignore-scripts --no-fund
+      - name: Build without deploying
+        working-directory: ${{ matrix.project }}
+        run: npm run build
   python-audit:
     runs-on: ubuntu-latest
     timeout-minutes: 10

@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
-import './timelineNav.scss';
+import './timeLineNav.scss';
 
 const TimelineNav = ({ sections }) => {
   const [activeSection, setActiveSection] = useState('');
