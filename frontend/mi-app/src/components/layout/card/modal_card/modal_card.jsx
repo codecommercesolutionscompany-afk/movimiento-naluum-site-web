@@ -2,9 +2,8 @@ import React, { useState, useEffect, useCallback, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import {
   Star, Clock, Users, Monitor, Sparkles,
-  ArrowRight, ShoppingCart, BookOpen, Calendar, Share2
+  ArrowRight, ShoppingCart, BookOpen, Calendar, Share2, Maximize2
 } from 'lucide-react';
-import { FaExpandArrowsAlt } from 'react-icons/fa';
 
 import DiscountBadge from '../../../ui/discount_badge/discount_badge';
 
@@ -320,7 +319,7 @@ const ModalCard = ({ course, children, onPrimaryAction }) => {
             </button>
 
             <Link to={buildCourseUrl()} className="card_modal__vermas-link" title="Expandir">
-              <FaExpandArrowsAlt />
+              <Maximize2 />
             </Link>
           </div>
         </div>
