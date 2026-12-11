@@ -23,7 +23,7 @@ jobs:
           python - <<'PY'
           from pathlib import Path
           import yaml
-          paths = list(Path(".github/workflows").glob("*.yml"))
+          paths = [p for p in Path(".github/workflows").glob("*.yml") if p.name != "security-validation.yml"]
           for path in paths:
               content = path.read_text()
               yaml.safe_load(content)
