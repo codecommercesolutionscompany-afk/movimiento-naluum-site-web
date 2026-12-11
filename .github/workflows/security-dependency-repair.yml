@@ -29,6 +29,7 @@ jobs:
           for (const section of ['dependencies','devDependencies']) {
             const d = p[section] || {};
             if (d.vite) d.vite = '8.4.2';
+            if (d.sharp) d.sharp = '0.35.6';
             if (d['@vitejs/plugin-react']) d['@vitejs/plugin-react'] = '^6.0.2';
             if (d['@vitejs/plugin-react-swc']) d['@vitejs/plugin-react-swc'] = '^4.3.1';
           }

@@ -1,7 +1,7 @@
 
 // FadeInOnView.jsx
 import React, { useEffect, useRef, useState, useCallback } from 'react';
-import './FadeInOnView.scss';
+import './fadeInOnView.scss';
 
 
 const FadeInOnView = ({

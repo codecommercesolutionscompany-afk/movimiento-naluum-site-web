@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { createPortal } from 'react-dom';
-import './Modal.scss';
+import './modal.scss';
 
 const Modal = ({ isOpenModal, onClose, children }) => {
   const isOpen = isOpenModal;
