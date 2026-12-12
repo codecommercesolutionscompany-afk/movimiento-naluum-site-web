@@ -7,7 +7,7 @@ import SEOHelmet from "../../components/seo/SEOHelmet/SEOHelmet";
 
 // ------------------------------
 // 📂 Layout
-import TimelineNav from '../../components/layout/timeLineNav/timelineNav';
+import TimelineNav from '../../components/layout/timeLineNav/timeLineNav';
 import Header from '../../components/layout/header/header';
 
 // ------------------------------

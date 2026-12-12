@@ -16,7 +16,7 @@ import {
 } from 'lucide-react';
 
 import CtaImgCuentaRgresiva from '../../components/seccion/cta_img_cuenta_rgresiva/cta_img_cuenta_rgresiva';
-import TimelineNav from '../../components/layout/timeLineNav/timelineNav';
+import TimelineNav from '../../components/layout/timeLineNav/timeLineNav';
 import './landingPage.scss';
 
 // ========================================

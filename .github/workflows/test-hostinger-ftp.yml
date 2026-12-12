@@ -56,7 +56,7 @@ jobs:
         run: |
           set -o pipefail
 
-          lftp -d \
+          lftp \
             -u "$FTP_USER","$FTP_PASSWORD" \
             -p "$FTP_PORT" \
             "$FTP_HOST" \
@@ -64,7 +64,8 @@ jobs:
               set ftp:passive-mode yes;
               set ftp:ssl-force yes;
               set ftp:ssl-protect-data yes;
-              set ssl:verify-certificate no;
+              set ssl:verify-certificate yes;
+              set ssl:check-hostname yes;
               set net:max-retries 1;
               set net:reconnect-interval-base 2;
               set net:timeout 15;
@@ -100,7 +101,8 @@ jobs:
               set ftp:passive-mode yes;
               set ftp:ssl-force yes;
               set ftp:ssl-protect-data yes;
-              set ssl:verify-certificate no;
+              set ssl:verify-certificate yes;
+              set ssl:check-hostname yes;
               set net:max-retries 1;
               set net:reconnect-interval-base 2;
               set net:timeout 15;
@@ -128,7 +130,8 @@ jobs:
                 set ftp:passive-mode yes;
                 set ftp:ssl-force yes;
                 set ftp:ssl-protect-data yes;
-                set ssl:verify-certificate no;
+                set ssl:verify-certificate yes;
+                set ssl:check-hostname yes;
                 set net:max-retries 1;
                 set net:reconnect-interval-base 2;
                 set net:timeout 15;
@@ -160,7 +163,8 @@ jobs:
               set ftp:passive-mode yes;
               set ftp:ssl-force yes;
               set ftp:ssl-protect-data yes;
-              set ssl:verify-certificate no;
+              set ssl:verify-certificate yes;
+              set ssl:check-hostname yes;
               set net:max-retries 1;
               set net:reconnect-interval-base 2;
               set net:timeout 15;

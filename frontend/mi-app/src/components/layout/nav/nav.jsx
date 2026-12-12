@@ -23,7 +23,7 @@ import {
 
 let DOMAIN = import.meta.env.VITE_API_URL;
 
-import './Nav.scss';
+import './nav.scss';
 
 const iconMap = {
   HomeIcon: Home,
